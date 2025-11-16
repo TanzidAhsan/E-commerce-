@@ -1,70 +1,201 @@
-# Getting Started with Create React App
+# Production-ready Full-Stack eCommerce Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, scalable eCommerce website built with React (frontend), Express.js (backend), and MySQL (database).
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+- **User Authentication**: Secure registration and login with JWT
+- **Product Management**: Browse, search, and filter products
+- **Shopping Cart**: Add, update, and remove items
+- **Admin Dashboard**: Manage products (CRUD operations)
+- **Responsive Design**: Modern UI with Tailwind CSS
+- **RESTful API**: Clean backend architecture
 
-### `npm start`
+## 🛠️ Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Frontend
+- React 19
+- React Router DOM
+- Tailwind CSS
+- Context API for state management
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Backend
+- Express.js
+- MySQL2
+- JWT for authentication
+- bcryptjs for password hashing
+- Express Validator for input validation
 
-### `npm test`
+## 📁 Project Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+ecommerce/
+├── server/                 # Backend
+│   ├── config/            # Configuration files
+│   ├── controllers/       # Route handlers
+│   ├── middleware/        # Custom middleware
+│   ├── models/            # Database models
+│   ├── routes/            # API routes
+│   ├── utils/             # Utility functions
+│   ├── database/          # Database schema
+│   └── server.js          # Entry point
+├── src/                   # Frontend
+│   ├── components/        # Reusable components
+│   ├── pages/             # Page components
+│   ├── context/           # React Context providers
+│   ├── services/          # API services
+│   └── styles/            # CSS files
+└── package.json
+```
 
-### `npm run build`
+## 🏃 Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prerequisites
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Node.js (v14 or higher)
+- MySQL (v8 or higher)
+- npm or yarn
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Installation
 
-### `npm run eject`
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd ecommerce
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+2. **Install frontend dependencies**
+   ```bash
+   npm install
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+3. **Install backend dependencies**
+   ```bash
+   cd server
+   npm install
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+4. **Set up MySQL database**
+   ```bash
+   mysql -u root -p
+   source server/database/schema.sql
+   ```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+5. **Configure environment variables**
+   
+   Create `server/.env` file:
+   ```env
+   PORT=5000
+   NODE_ENV=development
+   DB_HOST=localhost
+   DB_USER=root
+   DB_PASSWORD=your_password
+   DB_NAME=ecommerce_db
+   JWT_SECRET=your_super_secret_jwt_key_change_this_in_production
+   JWT_EXPIRE=7d
+   FRONTEND_URL=http://localhost:3000
+   ```
 
-## Learn More
+6. **Start the backend server**
+   ```bash
+   cd server
+   npm run dev
+   ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+7. **Start the frontend** (in a new terminal)
+   ```bash
+   npm start
+   ```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The application will be available at:
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:5000
 
-### Code Splitting
+## 📝 API Endpoints
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Authentication
+- `POST /api/auth/register` - Register a new user
+- `POST /api/auth/login` - Login user
+- `GET /api/auth/profile` - Get user profile (protected)
 
-### Analyzing the Bundle Size
+### Products
+- `GET /api/products` - Get all products (with optional query params: category, search, limit)
+- `GET /api/products/:id` - Get product by ID
+- `POST /api/products` - Create product (admin only)
+- `PUT /api/products/:id` - Update product (admin only)
+- `DELETE /api/products/:id` - Delete product (admin only)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Cart
+- `GET /api/cart` - Get user's cart (protected)
+- `POST /api/cart` - Add item to cart (protected)
+- `PUT /api/cart/:productId` - Update cart item quantity (protected)
+- `DELETE /api/cart/:productId` - Remove item from cart (protected)
+- `DELETE /api/cart` - Clear cart (protected)
 
-### Making a Progressive Web App
+## 🧪 Default Admin Account
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+To create an admin account, you can either:
+1. Manually update the database: `UPDATE users SET role = 'admin' WHERE email = 'your_email@example.com';`
+2. Or register a new account and update it in the database
 
-### Advanced Configuration
+## 🔒 Security Features
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- Password hashing with bcrypt
+- JWT token-based authentication
+- Protected routes with middleware
+- Input validation with express-validator
+- SQL injection protection with parameterized queries
 
-### Deployment
+## 🎨 UI Features
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- Responsive design for mobile and desktop
+- Modern Tailwind CSS styling
+- Product search and filtering
+- Category-based filtering
+- Shopping cart with quantity management
+- Admin dashboard for product management
 
-### `npm run build` fails to minify
+## 📦 Building for Production
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Frontend
+```bash
+npm run build
+```
+
+### Backend
+The backend runs with Node.js. Make sure to:
+- Set `NODE_ENV=production`
+- Update JWT_SECRET to a secure random string
+- Configure proper database credentials
+- Set up proper CORS settings
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is open source and available under the MIT License.
+
+## 🐛 Troubleshooting
+
+### Database Connection Issues
+- Verify MySQL is running
+- Check database credentials in `.env`
+- Ensure database `ecommerce_db` exists
+
+### Port Already in Use
+- Change PORT in `server/.env` for backend
+- Or change REACT_APP_API_URL in frontend
+
+### CORS Errors
+- Ensure `FRONTEND_URL` in backend `.env` matches your frontend URL
+- Check that proxy is set correctly in `package.json`
+
+## 📧 Support
+
+For support, email support@example.com or create an issue in the repository.
